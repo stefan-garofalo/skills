@@ -2,11 +2,12 @@
 
 Shareable skills for governed agent workflows and general-purpose prose.
 
-This repo contains five skills:
+This repo contains six skills:
 
 - `domain-plan`
 - `domain-execute`
 - `human-writing`
+- `orchestrator`
 - `technical-writing`
 - `write-graph-based-skills`
 
@@ -81,6 +82,20 @@ Purpose:
 Practical meaning:
 `human-writing` produces coherent, high-signal prose across subjects, genres, and formats.
 
+### `orchestrator`
+
+Purpose:
+
+- run one long-lived AFK Orchestrator thread for large work across several repos that depend on each other
+- split the work into one Track thread per scope, and use short-lived Workers for checks and waits
+- keep run state in two files on disk: `charter.md` (rules, merge style, deploy targets, human gates) and `ledger.md` (Tracks, Needs-you items, decisions, events)
+- merge only the commit a Track reports as `ready <PR> @ <commit>`, then deploy, verify live, and settle each Track
+- report in three parts (Needs you, Changed since last report, Running) and hold only the work behind a human gate
+- bind to any host that can spawn a thread in another repo and message between threads
+
+Practical meaning:
+`orchestrator` turns several coupled coding threads into one resumable run that you check in on, without becoming the message router yourself.
+
 ### `technical-writing`
 
 Purpose:
@@ -151,7 +166,7 @@ In this repo, those dependencies are documented but not bundled.
 
 ## Skill dependencies
 
-`human-writing` and `write-graph-based-skills` are standalone. `technical-writing` composes the bundled `human-writing` skill. `domain-plan` and `domain-execute` rely on companion skills and tools.
+`human-writing`, `orchestrator`, and `write-graph-based-skills` are standalone. `orchestrator` needs a host with cross-thread messaging (see `skills/orchestrator/references/hosts.md`). `technical-writing` composes the bundled `human-writing` skill. `domain-plan` and `domain-execute` rely on companion skills and tools.
 
 ### `technical-writing`
 
@@ -256,6 +271,7 @@ Important:
   - `domain-plan`
   - `domain-execute`
   - `human-writing`
+  - `orchestrator`
   - `technical-writing`
   - `write-graph-based-skills`
 - companion skills such as `$swarm-planner`, `$parallel-task`, `$parallel-task-spark`, `$tdd`, and `Agent Browser` must already exist in the host environment or be installed separately
@@ -271,6 +287,7 @@ If you want the currently documented skill set in one pass, install these skills
 npx skills add stefan-garofalo/skills --skill domain-plan
 npx skills add stefan-garofalo/skills --skill domain-execute
 npx skills add stefan-garofalo/skills --skill human-writing
+npx skills add stefan-garofalo/skills --skill orchestrator
 npx skills add stefan-garofalo/skills --skill technical-writing
 npx skills add stefan-garofalo/skills --skill write-graph-based-skills
 
@@ -329,6 +346,12 @@ Human writing:
 Use $human-writing to draft or revise this prose with semantic progression and natural rhythm.
 ```
 
+Orchestration:
+
+```text
+Use $orchestrator to run this cross-repo feature with one Track per repo.
+```
+
 Technical writing:
 
 ```text
@@ -366,6 +389,26 @@ skills/
   human-writing/
     SKILL.md
     agents/openai.yaml
+  orchestrator/
+    SKILL.md
+    AUTHORING-HANDOFF.md
+    agents/openai.yaml
+    gates/
+      router.md
+      intake.md
+      charter.md
+      spawn.md
+      listen.md
+      merge.md
+      ship.md
+      verify.md
+      settle.md
+    references/
+      charter.md
+      hosts.md
+      ledger.md
+      report.md
+      track-brief.md
   technical-writing/
     SKILL.md
     AUTHORING-HANDOFF.md

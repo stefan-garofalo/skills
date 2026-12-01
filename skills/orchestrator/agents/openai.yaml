@@ -1,0 +1,7 @@
+interface:
+  display_name: "Orchestrator"
+  short_description: "Coordinate cross-repo work across agent threads"
+  default_prompt: "Use $orchestrator to run this cross-repo work as an AFK Orchestrator with one Track thread per repo."
+
+policy:
+  allow_implicit_invocation: false
