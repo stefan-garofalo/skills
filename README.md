@@ -85,13 +85,14 @@ Practical meaning:
 
 Purpose:
 
-- define a reader contract and bounded claim
-- structure the problem, mechanism, examples, tradeoffs, and publish packet
-- gate each stage through explicit artifacts and evidence
-- apply `human-writing` to every prose artifact
+- run technical articles and tutorials through a Durable Workflow Graph (`contract` -> `draft` -> `strip-machinery` -> `prose-pass` -> `verify`)
+- define a reader contract (`reader + gap + claim + evidence + payoff`) and verify external claims against primary sources
+- delegate raw material, spine, and structure to `$writing-fragments`, `$writing-beats`, and `$writing-shape`, and prose progression to `$human-writing`
+- enforce theory discipline (strip leaked internal skill modes, assumed runtime machinery, and private setup mechanics)
+- run paragraph-level tell checks, eng-to-eng peer wording passes, and repo build verification before declaring `publication_ready`
 
 Practical meaning:
-`technical-writing` turns a technical claim into a publication-ready article with content and prose gates.
+`technical-writing` turns a technical claim into a publication-ready article through resumable, evidence-gated phases.
 
 ### `write-graph-based-skills`
 
@@ -157,6 +158,12 @@ In this repo, those dependencies are documented but not bundled.
 Required companion skill:
 
 - `$human-writing` (bundled in this repo)
+
+Optional upstream companion skills (delegated when drafting from scratch):
+
+- `$writing-fragments`
+- `$writing-beats`
+- `$writing-shape`
 
 ### `domain-plan`
 
@@ -361,7 +368,17 @@ skills/
     agents/openai.yaml
   technical-writing/
     SKILL.md
+    AUTHORING-HANDOFF.md
     agents/openai.yaml
+    phases/
+      router.md
+      contract.md
+      draft.md
+      strip-machinery.md
+      prose-pass.md
+      verify.md
+    references/
+      invariants.md
 extras/
   sparky.toml
 ```
